@@ -1,4 +1,7 @@
 /* =====================================================================
+   1. BASE STYLES & VICTORIAN THEME
+   ===================================================================== */
+/* =====================================================================
    SHADOWS OF BAKER STREET — VICTORIAN NOIR V3 DESIGN & MOTION SYSTEM
    ===================================================================== */
 :root {
@@ -639,3 +642,711 @@ button:not(:disabled):active { transform: scale(0.97); }
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M1 7h18c4 0 6-5 11-5 3 0 5 2 4 4-1 1-3 1-3-1M19 7c4 0 6 5 11 5 3 0 5-2 4-4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 .briefing-muted-link-v5:hover { color: #f0d797; }
+
+/* =====================================================================
+   2. BAROQUE THEME LAYER
+   ===================================================================== */
+/* =====================================================================
+   SHADOWS OF BAKER STREET — FULL SITE BAROQUE VICTORIAN UI THEME
+   ===================================================================== */
+:root {
+    --bq-navy-deep: #090d15;
+    --bq-navy-mid: #131b29;
+    --bq-navy-top: #1d2738;
+    --bq-brass-hi: #f1d48c;
+    --bq-brass: #c59b4b;
+    --bq-brass-lo: #7c5c26;
+    --bq-sepia-top: rgba(54, 43, 27, 0.78);
+    --bq-sepia-bot: rgba(21, 18, 14, 0.92);
+    --bq-crimson-hi: #b82934;
+    --bq-crimson: #7e171f;
+    --bq-crimson-lo: #4b0b10;
+    --bq-ivory: #f3e9d2;
+}
+
+/* Global Smoked Victorian Navy-Slate Canvas */
+body {
+    background-color: var(--bq-navy-deep) !important;
+    background-image:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(36, 49, 71, 0.72) 0%, rgba(13, 18, 28, 0.96) 55%, #070a10 100%),
+        radial-gradient(circle at 12% 85%, rgba(126, 23, 31, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(197, 155, 75, 0.08) 0%, transparent 45%) !important;
+    background-attachment: fixed;
+    color: var(--bq-ivory);
+}
+
+/* Header with Brushed Brass Bottom Trim */
+header {
+    background: linear-gradient(180deg, rgba(16, 22, 34, 0.97) 0%, rgba(9, 13, 21, 0.98) 100%) !important;
+    border-bottom: 1.5px solid rgba(197, 155, 75, 0.55) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), inset 0 -1px 0 rgba(241, 212, 140, 0.2) !important;
+}
+
+/* Gold Metallic Gradient Titles */
+h1, h2, #telegramCategoryLabel, #dossierCaseTitle {
+    background: linear-gradient(180deg, #fff6df 0%, #e4c174 58%, #b3893c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+}
+
+/* Universal Baroque Double-Line Brass Frame for Cards, Hero, Modals & Banners */
+.parchment-card,
+.parchment-elevated,
+.victorian-frame,
+.dispatch-banner,
+.briefing-frame-v5,
+.briefing-modal-card,
+.epilogue-paper,
+#detectiveScratchpad {
+    position: relative;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(33, 44, 64, 0.92) 0%, rgba(14, 19, 29, 0.98) 70%, rgba(9, 12, 19, 1) 100%) !important;
+    border: 1.5px solid var(--bq-brass) !important;
+    box-shadow:
+        0 26px 65px -16px rgba(0, 0, 0, 0.95),
+        inset 0 0 0 4px #0a0e16,
+        inset 0 0 0 5.5px rgba(197, 155, 75, 0.42),
+        inset 0 0 40px rgba(0, 0, 0, 0.55) !important;
+}
+.victorian-frame::after,
+.dispatch-banner::after,
+.briefing-modal-card::after {
+    display: none !important;
+}
+
+/* Real 3D Antique Brass Baroque Corners (assets/corner-ornament.webp) */
+.bq-has-corners { position: relative; }
+.bq-corner-img {
+    position: absolute;
+    width: var(--bq-corner-size, 42px);
+    height: var(--bq-corner-size, 42px);
+    pointer-events: none;
+    z-index: 6;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.8));
+    user-select: none;
+}
+.bq-corner-tr { top: -2px; right: -2px; }
+.bq-corner-tl { top: -2px; left: -2px; transform: scaleX(-1); }
+.bq-corner-br { bottom: -2px; right: -2px; transform: scaleY(-1); }
+.bq-corner-bl { bottom: -2px; left: -2px; transform: scale(-1, -1); }
+
+.bq-corners-lg { --bq-corner-size: 74px; }
+.bq-corners-md { --bq-corner-size: 50px; }
+.bq-corners-sm { --bq-corner-size: 34px; }
+
+@media (max-width: 640px) {
+    .bq-corners-lg { --bq-corner-size: 52px; }
+    .bq-corners-md { --bq-corner-size: 38px; }
+}
+
+/* Real 3D Antique Brass Magnifier Divider (assets/divider-magnifier.webp) */
+.bq-divider-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 6px 0;
+    pointer-events: none;
+}
+.bq-divider-img {
+    width: min(380px, 88%);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
+}
+
+/* Warm Sepia-Bronze Inset Box */
+.briefing-box-v5,
+.briefing-case-box,
+#floorplanPinDetails,
+#heroStatsStrip > div {
+    position: relative;
+    background: linear-gradient(180deg, var(--bq-sepia-top) 0%, var(--bq-sepia-bot) 100%) !important;
+    border: 1.5px solid rgba(197, 155, 75, 0.68) !important;
+    box-shadow:
+        inset 0 0 0 3px rgba(10, 13, 20, 0.85),
+        inset 0 0 0 4px rgba(197, 155, 75, 0.25),
+        inset 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Riveted Metallic Brass Plate */
+.briefing-code-plate-v5,
+.briefing-code-plate,
+.bq-brass-plate {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #d7b264 0%, #a57f3a 48%, #775722 100%) !important;
+    border: 1.5px solid #f4da99 !important;
+    color: #161007 !important;
+    font-weight: 800 !important;
+    padding-inline: 18px !important;
+    border-radius: 6px !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 246, 215, 0.65),
+        inset 0 -2px 4px rgba(45, 28, 6, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.75) !important;
+    text-shadow: 0 1px 0 rgba(255, 240, 200, 0.35);
+}
+.briefing-code-plate-v5::before,
+.briefing-code-plate-v5::after,
+.bq-brass-plate::before,
+.bq-brass-plate::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    transform: translateY(-50%);
+    background: radial-gradient(circle at 35% 35%, #fff2c8, #6b4c1c);
+    border: 0.5px solid rgba(25, 16, 4, 0.65);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.briefing-code-plate-v5::before, .bq-brass-plate::before { left: 6px; }
+.briefing-code-plate-v5::after,  .bq-brass-plate::after  { right: 6px; }
+
+/* 3D Glossy Crimson Wax Pill */
+.briefing-wax-pill-v5,
+.wax-seal-crimson {
+    background: radial-gradient(ellipse at 35% 22%, #c92f3a 0%, #8e1c24 58%, #520c12 100%) !important;
+    border: 1.5px solid rgba(242, 160, 165, 0.45) !important;
+    color: #fbf2dd !important;
+    border-radius: 22px 26px 20px 28px / 16px 20px 17px 19px !important;
+    box-shadow:
+        0 6px 18px rgba(130, 22, 30, 0.72),
+        inset 0 2px 3px rgba(255, 255, 255, 0.25),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Ornate Baroque Crimson Action Button */
+.briefing-btn-v5,
+.briefing-btn-crimson,
+.bq-btn-crimson {
+    position: relative;
+    background: linear-gradient(180deg, #9d2029 0%, #6d1219 60%, #4d0a10 100%) !important;
+    border: 1.5px solid var(--bq-brass-hi) !important;
+    color: #fdf6e6 !important;
+    box-shadow:
+        inset 0 0 0 2.5px rgba(55, 7, 11, 0.9),
+        inset 0 0 0 3.5px rgba(231, 200, 126, 0.42),
+        0 8px 22px rgba(0, 0, 0, 0.78),
+        0 0 18px rgba(140, 29, 36, 0.45) !important;
+}
+.briefing-btn-v5:hover,
+.briefing-btn-crimson:hover,
+.bq-btn-crimson:hover {
+    background: linear-gradient(180deg, #b82934 0%, #861820 100%) !important;
+    border-color: #fff0be !important;
+    box-shadow:
+        inset 0 0 0 2.5px rgba(55, 7, 11, 0.85),
+        inset 0 0 0 3.5px rgba(245, 220, 150, 0.65),
+        0 10px 26px rgba(140, 29, 36, 0.65) !important;
+}
+
+/* Inputs, Selects & Sticky Tabs */
+input, select, textarea {
+    background-color: rgba(11, 15, 24, 0.92) !important;
+    border-color: rgba(197, 155, 75, 0.42) !important;
+    color: var(--bq-ivory) !important;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: var(--bq-brass-hi) !important;
+    box-shadow: 0 0 0 2px rgba(241, 212, 140, 0.2) !important;
+}
+.workbench-tabs-sticky {
+    background: linear-gradient(180deg, rgba(18, 25, 38, 0.96), rgba(10, 14, 22, 0.98)) !important;
+    border: 1.5px solid rgba(197, 155, 75, 0.55) !important;
+}
+.dossier-tab-active {
+    background: linear-gradient(180deg, rgba(197, 155, 75, 0.22), rgba(124, 92, 38, 0.12)) !important;
+    color: var(--bq-brass-hi) !important;
+}
+
+/* =====================================================================
+   3. V6 MASTER UI LAYER
+   ===================================================================== */
+/* =====================================================================
+   SHADOWS OF BAKER STREET — V6 MASTER UI
+   Screen 1: Split Archive + Foggy London Hero + Wax-Sealed Brass Cards
+   Screen 2: Open Leather Casebook + Circular Tokens + Mind Palace Web
+   ===================================================================== */
+
+/* --- 1. ARCHIVE SPLIT LAYOUT (HERO RIGHT + CASES GRID LEFT) --- */
+.v6-archive-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+@media (min-width: 1100px) {
+    .v6-archive-split {
+        grid-template-columns: 5fr 7fr;
+    }
+}
+
+/* Featured Foggy London Hero Card */
+.v6-hero-panel {
+    position: relative;
+    min-height: 490px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.75rem;
+    background-color: #0b1019;
+    background-image:
+        linear-gradient(180deg, rgba(9, 13, 21, 0.18) 0%, rgba(9, 13, 21, 0.55) 48%, rgba(8, 11, 18, 0.96) 86%, #070a10 100%),
+        url('../assets/hero-london.webp');
+    background-size: cover;
+    background-position: center top;
+    border: 1.5px solid #c59b4b;
+    box-shadow:
+        0 26px 65px -16px rgba(0, 0, 0, 0.96),
+        inset 0 0 0 4px rgba(10, 14, 22, 0.9),
+        inset 0 0 0 5.5px rgba(197, 155, 75, 0.45);
+}
+.v6-hero-panel .v6-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    padding: 0.3rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #161007;
+    background: linear-gradient(180deg, #e5c273 0%, #a57f3a 100%);
+    border: 1px solid #f7e2a8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+.v6-hero-quote {
+    margin-top: 0.9rem;
+    padding: 0.9rem 1.05rem;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(48, 37, 23, 0.86) 0%, rgba(19, 16, 12, 0.94) 100%);
+    border: 1px solid rgba(197, 155, 75, 0.58);
+    box-shadow: inset 0 0 0 2px rgba(10, 13, 20, 0.78);
+    color: #efe5cf;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+.v6-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.15rem;
+}
+.v6-btn-brass {
+    background: linear-gradient(180deg, rgba(44, 36, 24, 0.94), rgba(20, 18, 15, 0.98));
+    border: 1.5px solid #c59b4b;
+    color: #f3e9d2;
+    padding: 0.62rem 1.25rem;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 2px rgba(10, 13, 20, 0.8), 0 6px 16px rgba(0, 0, 0, 0.7);
+    transition: all 0.2s ease;
+}
+.v6-btn-brass:hover {
+    border-color: #f6df9e;
+    color: #fff6df;
+    transform: translateY(-1px);
+}
+
+/* Case Cards Grid inside Split View */
+.v6-archive-split #casesCardsGrid {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    gap: 1.15rem !important;
+}
+@media (min-width: 720px) {
+    .v6-archive-split #casesCardsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+#casesCardsGrid article {
+    position: relative;
+    padding-top: 1.35rem !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+#casesCardsGrid article:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 28px 60px -14px rgba(0, 0, 0, 0.96),
+        0 0 24px rgba(197, 155, 75, 0.22),
+        inset 0 0 0 4px #0a0e16,
+        inset 0 0 0 5.5px rgba(241, 212, 140, 0.65) !important;
+}
+
+/* Wax Seal Status Stamp on Case Cards */
+.v6-card-wax {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.63rem;
+    font-weight: 800;
+    line-height: 1.15;
+    padding: 4px;
+    color: #fbf2dd;
+    z-index: 8;
+    background: radial-gradient(circle at 32% 28%, #d2333e 0%, #8e1c24 58%, #4d0a10 100%);
+    border: 1.5px solid rgba(242, 165, 170, 0.45);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.78), inset 0 2px 3px rgba(255, 255, 255, 0.25);
+    transform: rotate(-8deg);
+    pointer-events: none;
+}
+.v6-card-wax.is-solved {
+    background: radial-gradient(circle at 32% 28%, #2e8b57 0%, #1b5e3a 58%, #0e331f 100%);
+    border-color: rgba(155, 235, 190, 0.45);
+}
+
+/* --- 2. INVESTIGATION WORKBENCH: OPEN CASEBOOK + MIND PALACE --- */
+.v6-workbench-deck {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    margin-bottom: 1.5rem;
+}
+@media (min-width: 1024px) {
+    .v6-workbench-deck {
+        grid-template-columns: 1.05fr 0.95fr;
+    }
+}
+
+/* Right Page: Open Leather-Bound Casebook */
+.v6-casebook-page {
+    position: relative;
+    border-radius: 12px;
+    padding: 1.65rem 1.5rem;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0%, transparent 7%, transparent 93%, rgba(0, 0, 0, 0.52) 100%),
+        radial-gradient(ellipse at 50% 0%, rgba(44, 38, 30, 0.95) 0%, rgba(20, 22, 28, 0.98) 65%, #0e1118 100%);
+    border: 1.5px solid #c59b4b;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.92),
+        inset 0 0 0 4px #0b0f17,
+        inset 0 0 0 5px rgba(197, 155, 75, 0.38);
+}
+.v6-secret-wax {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    width: 58px;
+    height: 58px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #fdf4df;
+    background: radial-gradient(circle at 35% 28%, #d4323e 0%, #8c1922 60%, #4b090f 100%);
+    border: 1.5px solid rgba(246, 174, 178, 0.45);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8), inset 0 2px 4px rgba(255, 255, 255, 0.24);
+    transform: rotate(-10deg);
+}
+.v6-casebook-parchment {
+    margin: 0.85rem 0 1.25rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #e7d9bc 0%, #cbb78e 100%);
+    color: #1c140c;
+    border: 1.5px solid #9e7a39;
+    box-shadow: inset 0 0 18px rgba(74, 49, 16, 0.35), 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+.v6-casebook-parchment p {
+    margin: 0.15rem 0;
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+/* Witness Circular Medallions */
+.v6-medallions-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed rgba(197, 155, 75, 0.35);
+}
+.v6-witness-medallion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 92px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: #f3e9d2;
+    transition: transform 0.2s ease;
+}
+.v6-witness-medallion:hover { transform: translateY(-3px); }
+.v6-medallion-ring {
+    width: 58px;
+    height: 58px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #f6df9e;
+    background: radial-gradient(circle at 35% 30%, #2a3447 0%, #111622 72%, #090c13 100%);
+    border: 2.5px solid #c59b4b;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(10, 14, 22, 0.85);
+}
+.v6-medallion-ribbon {
+    margin-top: -10px;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    background: #7e171f;
+    color: #fdf2dc;
+    border: 1px solid #d4af62;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.75);
+}
+.v6-medallion-name {
+    margin-top: 0.35rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.25;
+    color: #efe4cb;
+}
+
+/* Circular Metallic Evidence Tokens (Sherlock: The Awakened style) */
+.v6-tokens-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    padding: 1rem 0 1.15rem;
+}
+.v6-evidence-token {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 88px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: #e8dcc2;
+    transition: transform 0.2s ease;
+}
+.v6-evidence-token:hover { transform: scale(1.06); }
+.v6-token-disc {
+    width: 54px;
+    height: 54px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #f6df9e;
+    background: radial-gradient(circle at 30% 25%, #3f3424 0%, #1d1a16 65%, #0d0d10 100%);
+    border: 2px solid #c59b4b;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.8), inset 0 0 10px rgba(241, 212, 140, 0.18);
+}
+.v6-token-label {
+    margin-top: 0.35rem;
+    font-size: 0.7rem;
+    text-align: center;
+    line-height: 1.25;
+    color: #d7c7a5;
+}
+
+/* Left Page: Interactive Mind Palace Deduction Web */
+.v6-mind-palace {
+    position: relative;
+    border-radius: 12px;
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(30, 44, 68, 0.78) 0%, rgba(10, 15, 24, 0.98) 72%, #070a10 100%);
+    border: 1.5px solid #c59b4b;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.92),
+        inset 0 0 0 4px #0a0e16,
+        inset 0 0 0 5px rgba(197, 155, 75, 0.35);
+}
+.v6-mp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(197, 155, 75, 0.35);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
+}
+.v6-mp-svg-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 270px;
+    border-radius: 8px;
+    background:
+        linear-gradient(rgba(197, 155, 75, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(197, 155, 75, 0.06) 1px, transparent 1px),
+        #080d16;
+    background-size: 24px 24px;
+    border: 1px solid rgba(197, 155, 75, 0.35);
+    overflow: hidden;
+}
+.v6-mp-node { cursor: pointer; transition: opacity 0.2s ease; }
+.v6-mp-node:hover circle { filter: drop-shadow(0 0 10px #f6df9e); }
+.v6-mp-readout {
+    margin-top: 0.8rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: 7px;
+    min-height: 62px;
+    background: linear-gradient(180deg, rgba(48, 37, 23, 0.78), rgba(16, 14, 11, 0.94));
+    border: 1px solid rgba(197, 155, 75, 0.45);
+    font-size: 0.84rem;
+    color: #f3e9d2;
+    line-height: 1.55;
+}
+
+/* Bottom Keyboard Shortcut Bar */
+.v6-hotkey-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(18, 24, 36, 0.96), rgba(9, 12, 19, 0.98));
+    border: 1px solid rgba(197, 155, 75, 0.45);
+    font-size: 0.78rem;
+    color: #d8c8a6;
+}
+.v6-kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    margin-inline-end: 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, monospace;
+    font-weight: 700;
+    font-size: 0.72rem;
+    color: #f6df9e;
+    background: #141a26;
+    border: 1px solid #c59b4b;
+    box-shadow: 0 2px 0 #5b4319;
+}
+
+/* =====================================================================
+   4. HERO SECTION OVERRIDES
+   ===================================================================== */
+/* =====================================================================
+   HERO SECTION: VICTORIAN LONDON BACKGROUND + CLEAN RIGHT TEXT LAYOUT
+   ===================================================================== */
+#archiveCatalogView > section:first-of-type {
+    position: relative !important;
+    overflow: hidden !important;
+    background-color: #080c14 !important;
+    background-image:
+        linear-gradient(
+            to left,
+            rgba(7, 11, 18, 0.94) 0%,
+            rgba(9, 14, 23, 0.87) 36%,
+            rgba(9, 14, 23, 0.60) 54%,
+            rgba(9, 14, 23, 0.16) 74%,
+            rgba(7, 11, 18, 0.24) 100%
+        ),
+        linear-gradient(
+            to top,
+            rgba(7, 11, 18, 0.72) 0%,
+            rgba(7, 11, 18, 0.08) 32%,
+            rgba(7, 11, 18, 0.22) 100%
+        ),
+        url('../assets/hero-london.webp') !important;
+    background-size: cover !important;
+    background-position: left center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Subtle animated warm gaslamp glow on the left */
+#archiveCatalogView > section:first-of-type .v6-hero-gaslamp-glow {
+    position: absolute;
+    left: 11%;
+    top: 8%;
+    width: 240px;
+    height: 240px;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(circle, rgba(246, 198, 102, 0.22) 0%, rgba(212, 144, 48, 0.08) 42%, transparent 72%);
+    animation: v6GaslampPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes v6GaslampPulse {
+    0%, 100% { opacity: 0.72; transform: scale(1); }
+    45%      { opacity: 1;    transform: scale(1.06); }
+    70%      { opacity: 0.82; transform: scale(0.98); }
+}
+
+/* Keep hero content crisp above background & glow */
+#archiveCatalogView > section:first-of-type > *:not(.bq-corner-img):not(.v6-hero-gaslamp-glow) {
+    position: relative;
+    z-index: 2;
+}
+
+#archiveCatalogView > section:first-of-type h1,
+#archiveCatalogView > section:first-of-type p {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* Hide the old line-art Sherlock SVG while keeping the left window open on desktop */
+.v6-hide-sherlock-svg {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+.v6-hero-art-spacer {
+    pointer-events: none !important;
+    min-height: 220px;
+}
+
+@media (max-width: 1024px) {
+    #archiveCatalogView > section:first-of-type {
+        background-image:
+            linear-gradient(
+                180deg,
+                rgba(7, 11, 18, 0.76) 0%,
+                rgba(9, 14, 23, 0.88) 55%,
+                rgba(7, 11, 18, 0.95) 100%
+            ),
+            url('../assets/hero-london.webp') !important;
+        background-position: center center !important;
+    }
+    .v6-hero-art-spacer,
+    #archiveCatalogView > section:first-of-type .v6-hero-gaslamp-glow {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #archiveCatalogView > section:first-of-type .v6-hero-gaslamp-glow {
+        animation: none !important;
+    }
+}

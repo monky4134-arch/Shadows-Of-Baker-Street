@@ -1,5 +1,5 @@
 (function () {
-    const CORNER_SRC = 'assets/corner-ornament.png';
+    const CORNER_SRC = 'assets/corner-ornament.webp';
 
     function addCorners(el, sizeClass) {
         if (!el || el.dataset.v6Corners === '1') return;

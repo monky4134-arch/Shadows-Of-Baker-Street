@@ -1,6 +1,6 @@
 (function () {
-    const CORNER_SRC = 'assets/corner-ornament.png';
-    const DIVIDER_SRC = 'assets/divider-magnifier.png';
+    const CORNER_SRC = 'assets/corner-ornament.webp';
+    const DIVIDER_SRC = 'assets/divider-magnifier.webp';
 
     function decorateCorners(el, sizeClass) {
         if (!el || el.dataset.bqDecorated === '1') return;
