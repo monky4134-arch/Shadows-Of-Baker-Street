@@ -889,22 +889,18 @@ input:focus, select:focus, textarea:focus {
     }
 }
 
-/* Featured Foggy London Hero Card */
+/* Featured Case Card */
 .v6-hero-panel {
     position: relative;
-    min-height: 490px;
+    min-height: auto;
     border-radius: 12px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: center;
     padding: 1.75rem;
     background-color: #0b1019;
-    background-image:
-        linear-gradient(180deg, rgba(9, 13, 21, 0.18) 0%, rgba(9, 13, 21, 0.55) 48%, rgba(8, 11, 18, 0.96) 86%, #070a10 100%),
-        url('../assets/hero-london.webp');
-    background-size: cover;
-    background-position: center top;
+    background-image: linear-gradient(180deg, rgba(17, 23, 36, 0.96) 0%, rgba(9, 13, 21, 0.99) 100%);
     border: 1.5px solid #c59b4b;
     box-shadow:
         0 26px 65px -16px rgba(0, 0, 0, 0.96),
