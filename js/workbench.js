@@ -30,7 +30,6 @@
         let scratchpadNotes = {};  // { "CASE-101": "..." }
 
         let activeCaseId = null;
-        let hideMotivesMode = false;
         let onlyPinnedTimelineMode = false;
 
         function initSherlockApp() {
@@ -505,13 +504,6 @@
             cleared: { label: "مستبعد", badge: "bg-slate-800 text-slate-500 border-slate-700 line-through" }
         };
 
-        function toggleMotivesVisibility() {
-            hideMotivesMode = !hideMotivesMode;
-            const btn = document.getElementById('toggleMotivesBtn');
-            btn.textContent = hideMotivesMode ? 'إظهار الدوافع الخفية' : 'إخفاء الدوافع الخفية (للقراءة المحايدة)';
-            renderWitnessesTab();
-        }
-
         function setWitnessTag(witnessId, tagValue) {
             const key = `${activeCaseId}_${witnessId}`;
             if (tagValue === 'untagged') {
@@ -594,11 +586,6 @@
                                     <span class="text-slate-400">${w.corroboration}</span>
                                 </div>
                             </div>
-
-                            <div class="bg-wax-crimson/10 border border-wax-crimson/30 rounded p-2.5 text-xs ${hideMotivesMode ? 'blur-sm select-none' : ''}">
-                                <span class="font-bold text-red-300">الدافع الخفي المحتمل: </span>
-                                <span class="text-ivory-200">${w.motive}</span>
-                            </div>
                         </div>
                     </article>
                 `;
@@ -660,11 +647,6 @@
                             <div class="bg-midnight-900/60 p-3 rounded-lg border border-brass-500/20">
                                 <span class="font-bold text-brass-300 text-xs block mb-1">التحقق والشواهد:</span>
                                 <p class="text-slate-300">${w.corroboration}</p>
-                            </div>
-
-                            <div class="bg-wax-crimson/15 p-3 rounded-lg border border-wax-crimson/35">
-                                <span class="font-bold text-red-300 text-xs block mb-1">الدافع الخفي:</span>
-                                <p class="text-ivory-200">${w.motive}</p>
                             </div>
                         </div>
                     </div>
@@ -997,7 +979,6 @@
                             id: "W1",
                             name: "آرثر بيل",
                             role: "قارع الأجراس",
-                            motive: "مدين لتاجر تحف في لندن.",
                             testimony: "كنت في برج الجرس حتى دقت الساعة الثامنة مساءً.",
                             alibi: "في برج الجرس.",
                             corroboration: "حبل الجرس وُجد مقطوعاً من الأعلى."
@@ -1006,7 +987,6 @@
                             id: "W2",
                             name: "مارثا غراي",
                             role: "عازفة الأرغن",
-                            motive: "تريد شراء المخطوطة لمتحف خاص.",
                             testimony: "سمعت الجرس يدق ثماني دقات واضحة في الثامنة.",
                             alibi: "في منزلها المجاور.",
                             corroboration: "لا يوجد شاهد."
@@ -1097,7 +1077,6 @@
                     id: `W${i + 1}`,
                     name: parts[0] || `شاهد ${i + 1}`,
                     role: parts[1] || "مشتبه به",
-                    motive: "قيد التحري من قبل المحقق.",
                     testimony: parts[2] || line,
                     alibi: "مذكور في نص الإفادة.",
                     corroboration: "يحتاج لمطابقة زمنية."

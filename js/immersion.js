@@ -322,8 +322,7 @@ function openRankModal() {
         const INTERROGATION_QUESTIONS = [
             { key: 'alibi',  label: 'أين كنت ليلة الجريمة؟' },
             { key: 'corroboration', label: 'ومن يشهد لك بذلك؟' },
-            { key: 'relation', label: 'ما علاقتك بالضحية؟' },
-            { key: 'motive', label: 'وماذا عن الدافع الذي يتهامس به الناس؟' }
+            { key: 'relation', label: 'ما علاقتك بالضحية؟' }
         ];
         const NERVOUS_REACTIONS = [
             'يتلعثم الشاهد، وينزلق بصره نحو الباب قبل أن يجيب...',
@@ -387,7 +386,6 @@ function openRankModal() {
                     ? rels.map(r => `${r.partyA} ↔ ${r.partyB}: ${r.detail}`).join('<br>')
                     : 'لا علاقة معلنة تتجاوز ما ورد في صفته: ' + w.role;
             }
-            else if (qkey === 'motive') answer = hideMotivesMode ? '(أخفيت الدوافع مؤقتاً — أظهرها من زر الدوافع أولاً)' : w.motive;
             const qLabel = INTERROGATION_QUESTIONS.find(q => q.key === qkey).label;
             showInterrogationAnswer(wid, `<span class="block text-brass-400 font-bold text-[11px] mb-1">${qLabel}</span>«${answer}»`);
             playTypeClick();
